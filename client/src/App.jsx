@@ -47,6 +47,9 @@ export default function App() {
           </li>
         ))}
       </ul>
+      <p style={{ position: 'fixed', right: 16, bottom: 10, margin: 0, color: 'white', fontSize: 14 }}>
+        Made by Apeksha Malunjkar
+      </p>
     </main>
   );
 }
