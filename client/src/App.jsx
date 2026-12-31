@@ -2,19 +2,27 @@ import { useEffect, useState } from 'react';
 
 const API = (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/tasks';
 
+// give each browser its own ID, created only once
+let userId = localStorage.getItem('userId');
+if (!userId) {
+  userId = crypto.randomUUID();
+  localStorage.setItem('userId', userId);
+}
+
 export default function App() {
   const [tasks, setTasks] = useState([]); // list of tasks
   const [title, setTitle] = useState(''); // text in the input box
 
-  // get all tasks from the backend
-  const load = () => fetch(API).then(r => r.json()).then(setTasks);
+  // get only this user's tasks
+  const load = () => fetch(API, { headers: { 'x-user-id': userId } })
+    .then(r => r.json()).then(setTasks);
   useEffect(() => { load(); }, []); // load when the page opens
 
   // send a change to the backend, then refresh the list
   const send = async (url, method, body) => {
     await fetch(url, {
       method,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-user-id': userId },
       body: JSON.stringify(body)
     });
     load();
