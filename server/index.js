@@ -22,4 +22,4 @@ app.delete('/tasks/:id', async (req, res) => {
 });
 
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => app.listen(5000, () => console.log('Server on port 5000')));
+  .then(() => app.listen(process.env.PORT || 5000, () => console.log('Server is running')));
